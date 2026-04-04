@@ -14,6 +14,9 @@ class NonNegative(Scalar):
 class Mass(NonNegative):
     pass
 
+class Distance(NonNegative):
+    pass
+
 @dataclass
 class Vector:
     x: float
@@ -32,11 +35,13 @@ class Acceleration(Vector):
     pass
 
 @dataclass
-class Force(Vector):
-    pass
-
-@dataclass
 class PointMass:
     mass: Mass
     position: Position
     velocity: Velocity
+
+
+R   = Distance( 1.0     )
+V0  = Velocity( 1.0, 1.0)
+M   = Mass(     1.0     )
+
