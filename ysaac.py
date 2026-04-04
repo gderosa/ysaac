@@ -1,7 +1,8 @@
+from dataclasses import dataclass
+
 class Scalar(float):
     def __new__(cls, value):
-        value = float(value)
-        return super().__new__(cls, value)
+        return super().__new__(cls, float(value))
 
 class NonNegative(Scalar):
     def __new__(cls, value):
@@ -13,28 +14,29 @@ class NonNegative(Scalar):
 class Mass(NonNegative):
     pass
 
+@dataclass
 class Vector:
-    def __init__(self, x: float, y: float):
-        self.x = x
-        self.y = y
+    x: float
+    y: float
 
+@dataclass
 class Position(Vector):
     pass
 
+@dataclass
 class Velocity(Vector):
     pass
 
+@dataclass
 class Acceleration(Vector):
     pass
 
+@dataclass
 class Force(Vector):
     pass
 
+@dataclass
 class PointMass:
-    def __init__(self, mass: Mass, position: Position, velocity: Velocity):
-        self.mass = mass
-        self.position = position
-        self.velocity = velocity
-
-
-
+    mass: Mass
+    position: Position
+    velocity: Velocity
