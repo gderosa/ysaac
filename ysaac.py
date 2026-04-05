@@ -66,21 +66,21 @@ class InertialPointMass:
 R   = Distance( 1.0 )
 M   = Mass(     1.0 )
 
-V0  = Velocity( 0.0,    1.4 )
+V0  = Velocity( 0.1,    0.5 )
 
 
-rocket = InertialPointMass(Position(R*1.01, 0.0), V0)
+rocket = InertialPointMass(Position(R*4, 0.0), V0)
 EARTH = GravitationalPointMass(M, Position(0.0, 0.0))
 t = 0.0
 
-for n in range(500000000):
+for n in range(12000000):
     t += DELTA_T
+    rocket.position += rocket.velocity * DELTA_T
     acceleration = rocket.gravitational_acceleration_from(EARTH)
     rocket.velocity += acceleration * DELTA_T
-    rocket.position += rocket.velocity * DELTA_T
 
-    if not n % 30000:
-        print(f"{rocket.position.x}\t{rocket.position.y}")
+    if not n % 10000:
+        print(f"{rocket.position.x}\t{rocket.position.y}", flush=True)
 
     if distance(rocket.position, EARTH.position) < R:
         print(rocket.position)
