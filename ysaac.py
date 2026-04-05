@@ -69,7 +69,7 @@ class InertialPointMass:
 R   = Distance( 1.0 )
 M   = Mass(     1.0 )
 
-V0  = Velocity( 0.27,    0.27 )
+V0  = Velocity( 0.27,    0.37 )
 
 
 def main() -> None:
