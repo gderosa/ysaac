@@ -1,10 +1,7 @@
 from math import sqrt
-from typing import cast
 from dataclasses import dataclass
 
-class Scalar(float):
-    def __new__(cls, value):
-        return super().__new__(cls, float(value))
+Scalar = float
 
 class NonNegative(Scalar):
     def __new__(cls, value):
@@ -13,18 +10,19 @@ class NonNegative(Scalar):
             raise ValueError("must be non-negative")
         return super().__new__(cls, value)
 
-G = NonNegative(0.1)
+G = NonNegative(1.0)
+DELTA_T = NonNegative(0.0001)
 
-class Mass(NonNegative):
-    pass
-
-class Distance(NonNegative):
-    pass
+Mass = NonNegative
+Distance = NonNegative
 
 @dataclass
 class Vector:
     x: float
     y: float
+
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
 
     def __sub__(self, other):
         return Vector(self.x - other.x, self.y - other.y)
@@ -41,20 +39,13 @@ class Vector:
     def unit_v(self):
         return self / self.norm()
 
-@dataclass
-class Position(Vector):
-    pass
+Position = Vector
 
 def distance(a: Position, b: Position) -> Distance:
     return Distance((a - b).norm())
 
-@dataclass
-class Velocity(Vector):
-    pass
-
-@dataclass
-class Acceleration(Vector):
-    pass
+Velocity = Vector
+Acceleration = Vector
 
 @dataclass
 class GravitationalPointMass:
@@ -64,19 +55,37 @@ class GravitationalPointMass:
 @dataclass
 class InertialPointMass:
     position: Position
+    velocity: Velocity
 
     def gravitational_acceleration_from(self, other: GravitationalPointMass) -> Acceleration:
         _displacement = self.position - other.position
         _distance = distance(self.position, other.position)
-        _result = ( _displacement / _distance**3 ) * G * (-1)
-        return cast(Acceleration, _result)
-
+        return ( _displacement / _distance**3 ) * G * (-1)
 
 
 R   = Distance( 1.0 )
 M   = Mass(     1.0 )
 
-V0  = Velocity( 1.0,    1.0 )
+V0  = Velocity( 0.0,    1.4 )
+
+
+rocket = InertialPointMass(Position(R*1.01, 0.0), V0)
+EARTH = GravitationalPointMass(M, Position(0.0, 0.0))
+t = 0.0
+
+for n in range(500000000):
+    t += DELTA_T
+    acceleration = rocket.gravitational_acceleration_from(EARTH)
+    rocket.velocity += acceleration * DELTA_T
+    rocket.position += rocket.velocity * DELTA_T
+
+    if not n % 30000:
+        print(f"{rocket.position.x}\t{rocket.position.y}")
+
+    if distance(rocket.position, EARTH.position) < R:
+        print(rocket.position)
+        print("Returned to EARTH")
+        break
 
 
 
