@@ -69,11 +69,11 @@ class InertialPointMass:
 R   = Distance( 1.0 )
 M   = Mass(     1.0 )
 
-V0  = Velocity( 0.27,    0.37 )
+V0  = Velocity( 0.17,    0.37 )
 
 
 def main() -> None:
-    rocket = InertialPointMass(Position(R*4, 0.0), V0)
+    rocket = InertialPointMass(Position(R*5, 0.0), V0)
     EARTH = GravitationalPointMass(M, Position(0.0, 0.0))
     t = 0.0
 
@@ -100,7 +100,7 @@ def main() -> None:
         acceleration = rocket.gravitational_acceleration_from(EARTH)
         rocket.velocity += acceleration * DELTA_T
 
-        if not n % 3000:
+        if not n % 2973:
             print(f"{rocket.position.x}\t{rocket.position.y}", flush=True)
             trajectory.append((rocket.position.x, rocket.position.y))
             rocket_plot.set_offsets(trajectory)
