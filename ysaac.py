@@ -70,11 +70,11 @@ R       = Distance( 1.0 )
 R_MOON  = Distance( 0.5 )
 M       = Mass(     1.0 )
 
-V0      = Velocity( 0.4,   0.4)
+V0      = Velocity( 0.51,   0.36)
 
 
 def main() -> None:
-    rocket = InertialPointMass(Position(R*4, 0.0), V0)
+    spaceship = InertialPointMass(Position(R*3, 0.0), V0)
     EARTH = GravitationalPointMass(M, Position(0.0, 0.0))
     MOON = GravitationalPointMass(Mass(M/4.0), Position(11*R, 0.0))
     t = 0.0
@@ -87,11 +87,11 @@ def main() -> None:
     moon_circle = Circle((MOON.position.x,     MOON.position.y ), float(R_MOON),   color="grey", alpha=0.5, label="Moon")
     ax.add_patch(earth_circle)
     ax.add_patch(moon_circle)
-    rocket_plot = ax.scatter([], [], c="red", s=5, label="Rocket path")
+    spaceship_plot = ax.scatter([], [], c="red", s=6.6, label="Spaceship path")
     ax.set_aspect("equal", "box")
-    ax.set_xlim(-12.0, 18.0)
-    ax.set_ylim(-12.0, 18.0)
-    ax.set_title("Rocket trajectory")
+    ax.set_xlim(-4.0, 14.0)
+    ax.set_ylim(-5.0, 5.0)
+    ax.set_title("Spaceship trajectory")
     ax.set_xlabel("x")
     ax.set_ylabel("y")
     ax.legend(loc="upper right")
@@ -100,16 +100,16 @@ def main() -> None:
 
     for n in range(12_000_000):
         t += DELTA_T
-        rocket.position += rocket.velocity * DELTA_T
-        acceleration = rocket.gravitational_acceleration_from(EARTH) + rocket.gravitational_acceleration_from(MOON)
-        rocket.velocity += acceleration * DELTA_T
+        spaceship.position += spaceship.velocity * DELTA_T
+        acceleration = spaceship.gravitational_acceleration_from(EARTH) + spaceship.gravitational_acceleration_from(MOON)
+        spaceship.velocity += acceleration * DELTA_T
 
-        if not n % 2973:
-            print(f"{rocket.position.x}\t{rocket.position.y}", flush=True)
-            trajectory.append((rocket.position.x, rocket.position.y))
-            rocket_plot.set_offsets(trajectory)
+        if not n % 1900:
+            print(f"{spaceship.position.x}\t{spaceship.position.y}", flush=True)
+            trajectory.append((spaceship.position.x, spaceship.position.y))
+            spaceship_plot.set_offsets(trajectory)
 
-            x0, y0 = rocket.position.x, rocket.position.y
+            x0, y0 = spaceship.position.x, spaceship.position.y
             xlim = ax.get_xlim()
             ylim = ax.get_ylim()
             if x0 < xlim[0] + 0.5 or x0 > xlim[1] - 0.5:
@@ -120,12 +120,12 @@ def main() -> None:
             fig.canvas.draw_idle()
             plt.pause(0.001)
 
-        if distance(rocket.position, EARTH.position) < R:
-            print(rocket.position)
+        if distance(spaceship.position, EARTH.position) < R:
+            print(spaceship.position)
             print("Returned to EARTH")
             break
-        if  distance(rocket.position, MOON.position) < R_MOON:
-            print(rocket.position)
+        if  distance(spaceship.position, MOON.position) < R_MOON:
+            print(spaceship.position)
             print("Crashed into MOON")
             break
 
