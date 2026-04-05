@@ -66,27 +66,31 @@ class InertialPointMass:
         return ( _displacement / _distance**3 ) * G * (-1)
 
 
-R   = Distance( 1.0 )
-M   = Mass(     1.0 )
+R       = Distance( 1.0 )
+R_MOON  = Distance( 0.5 )
+M       = Mass(     1.0 )
 
-V0  = Velocity( 0.17,    0.37 )
+V0      = Velocity( 0.4,   0.4)
 
 
 def main() -> None:
-    rocket = InertialPointMass(Position(R*5, 0.0), V0)
+    rocket = InertialPointMass(Position(R*4, 0.0), V0)
     EARTH = GravitationalPointMass(M, Position(0.0, 0.0))
+    MOON = GravitationalPointMass(Mass(M/4.0), Position(11*R, 0.0))
     t = 0.0
 
     trajectory = []
 
     plt.ion()
     fig, ax = plt.subplots()
-    earth_circle = Circle((EARTH.position.x, EARTH.position.y), float(R), color="blue", alpha=0.5, label="Earth")
+    earth_circle = Circle((EARTH.position.x,    EARTH.position.y), float(R),        color="blue", alpha=0.5, label="Earth")
+    moon_circle = Circle((MOON.position.x,     MOON.position.y ), float(R_MOON),   color="grey", alpha=0.5, label="Moon")
     ax.add_patch(earth_circle)
+    ax.add_patch(moon_circle)
     rocket_plot = ax.scatter([], [], c="red", s=5, label="Rocket path")
     ax.set_aspect("equal", "box")
-    ax.set_xlim(-6.0, 6.0)
-    ax.set_ylim(-6.0, 6.0)
+    ax.set_xlim(-12.0, 18.0)
+    ax.set_ylim(-12.0, 18.0)
     ax.set_title("Rocket trajectory")
     ax.set_xlabel("x")
     ax.set_ylabel("y")
@@ -94,10 +98,10 @@ def main() -> None:
     fig.canvas.draw()
     plt.pause(0.001)
 
-    for n in range(12000000):
+    for n in range(12_000_000):
         t += DELTA_T
         rocket.position += rocket.velocity * DELTA_T
-        acceleration = rocket.gravitational_acceleration_from(EARTH)
+        acceleration = rocket.gravitational_acceleration_from(EARTH) + rocket.gravitational_acceleration_from(MOON)
         rocket.velocity += acceleration * DELTA_T
 
         if not n % 2973:
@@ -119,6 +123,10 @@ def main() -> None:
         if distance(rocket.position, EARTH.position) < R:
             print(rocket.position)
             print("Returned to EARTH")
+            break
+        if  distance(rocket.position, MOON.position) < R_MOON:
+            print(rocket.position)
+            print("Crashed into MOON")
             break
 
     plt.ioff()
