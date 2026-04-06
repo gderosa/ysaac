@@ -1,23 +1,22 @@
 from math import sqrt
 from dataclasses import dataclass
 
+from pydantic import NonNegativeFloat
+from pydantic.dataclasses import dataclass
+
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
+
 Scalar = float
+Time = Scalar
+NonNegativeScalar = NonNegativeFloat
+Mass = NonNegativeScalar
+Distance = NonNegativeScalar
+GravitationalConstant = NonNegativeScalar
 
-class NonNegative(Scalar):
-    def __new__(cls, value):
-        value = float(value)
-        if value < 0:
-            raise ValueError("must be non-negative")
-        return super().__new__(cls, value)
+G = 1.0
 
-G = NonNegative(1.0)
-DELTA_T = NonNegative(0.0001)
-
-Mass = NonNegative
-Distance = NonNegative
 
 @dataclass
 class Vector:
@@ -30,25 +29,24 @@ class Vector:
     def __sub__(self, other):
         return Vector(self.x - other.x, self.y - other.y)
 
-    def __mul__(self, by: Scalar|float):
+    def __mul__(self, by: Scalar):
         return Vector(self.x*by, self.y*by)
 
-    def __truediv__(self, by: Scalar|float):
+    def __truediv__(self, by: Scalar):
         return Vector(self.x/by, self.y/by)
 
-    def norm(self) -> NonNegative:
-        return NonNegative(sqrt(self.x**2 + self.y**2))
+    def norm(self) -> NonNegativeFloat:
+        return sqrt(self.x**2 + self.y**2)
 
     def unit_v(self):
         return self / self.norm()
 
 Position = Vector
-
-def distance(a: Position, b: Position) -> Distance:
-    return Distance((a - b).norm())
-
 Velocity = Vector
 Acceleration = Vector
+
+def distance(a: Position, b: Position) -> Distance:
+    return (a - b).norm()
 
 @dataclass
 class GravitationalPointMass:
@@ -66,25 +64,24 @@ class InertialPointMass:
         return ( _displacement / _distance**3 ) * G * (-1)
 
 
-R       = Distance( 1.0 )
-R_MOON  = Distance( 0.5 )
-M       = Mass(     1.0 )
-
-V0      = Velocity( 0.51,   0.36)
-
-
 def main() -> None:
-    spaceship = InertialPointMass(Position(R*3, 0.0), V0)
-    EARTH = GravitationalPointMass(M, Position(0.0, 0.0))
-    MOON = GravitationalPointMass(Mass(M/4.0), Position(11*R, 0.0))
-    t = 0.0
+    R:          Distance    = 1.0
+    R_MOON:     Distance    = 0.5
+    M:          Mass        = 1.0
+    DELTA_T:    Time        = 0.0001
 
+    V0      = Velocity(                                     0.51,   0.36                )
+    EARTH   = GravitationalPointMass(M,     Position(       0.0,    0.0)                )
+    MOON    = GravitationalPointMass(M/4.0, Position(       11*R,   0.0)                )
+
+    spaceship = InertialPointMass(          Position(       R*3,    0.0),   velocity=V0 )
+    t = 0.0
     trajectory = []
 
     plt.ion()
     fig, ax = plt.subplots()
-    earth_circle = Circle((EARTH.position.x,    EARTH.position.y), float(R),        color="blue", alpha=0.5, label="Earth")
-    moon_circle = Circle((MOON.position.x,     MOON.position.y ), float(R_MOON),   color="grey", alpha=0.5, label="Moon")
+    earth_circle =  Circle((EARTH.position.x,    EARTH.position.y), float(R),        color="blue", alpha=0.5, label="Earth")
+    moon_circle =   Circle((MOON.position.x,     MOON.position.y ), float(R_MOON),   color="grey", alpha=0.5, label="Moon")
     ax.add_patch(earth_circle)
     ax.add_patch(moon_circle)
     spaceship_plot = ax.scatter([], [], c="red", s=6.6, label="Spaceship path")
