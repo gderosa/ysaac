@@ -1,16 +1,16 @@
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-from ysaac.geometry import Position, Distance
-from ysaac.kinematics import Time, Velocity
-from ysaac.dynamics import Mass, GravitationalPointMass, InertialPointMass
+from ysaac.geometry     import Position, Distance
+from ysaac.kinematics   import Velocity
+from ysaac.dynamics     import GravitationalPointMass, InertialPointMass
 
 
 def main() -> None:
-    R =         Distance(1.0)
-    R_MOON =    Distance(0.5)
-    M:          Mass        = 1.0
-    DELTA_T:    Time        = 0.0001
+    R           = 1.0
+    R_MOON      = 0.5
+    M           = 1.0
+    DELTA_T     = 0.0001
 
     V0          = Velocity(0.51, 0.36)
     EARTH       = GravitationalPointMass(mass=M,        position=Position(0.0,  0.0)                )
@@ -59,11 +59,11 @@ def main() -> None:
             fig.canvas.draw_idle()
             plt.pause(0.001)
 
-        if Distance.between(spaceship.position, EARTH.position) < R:
+        if Distance.between(spaceship, EARTH) < R:
             print(spaceship.position)
             print("Returned to EARTH")
             break
-        if  Distance.between(spaceship.position, MOON.position) < R_MOON:
+        if  Distance.between(spaceship, MOON) < R_MOON:
             print(spaceship.position)
             print("Crashed into MOON")
             break

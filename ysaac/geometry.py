@@ -1,4 +1,5 @@
 from math import sqrt
+from typing import Protocol
 
 from pydantic import BaseModel
 
@@ -36,7 +37,21 @@ class Vector(BaseModel):
 
 Position = Vector
 
-class Distance(NonNegativeScalar):
+class HasPosition(Protocol):
+    position: Position
+
+class Displacement(NonNegativeScalar):
+    def __new__(cls, value):
+        return super().__new__(cls, value)
+
     @classmethod
-    def between(cls, a: Position, b: Position) -> "Distance":
-        return Distance((a - b).norm())
+    def between(cls, a: HasPosition, b: HasPosition) -> Vector:
+        return a.position - b.position
+
+class Distance(NonNegativeScalar):
+    def __new__(cls, value):
+        return super().__new__(cls, value)
+
+    @classmethod
+    def between(cls, a: HasPosition, b: HasPosition) -> NonNegativeScalar:
+        return (a.position - b.position).norm()
