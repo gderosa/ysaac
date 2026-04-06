@@ -5,7 +5,7 @@ from pydantic import NonNegativeFloat, BaseModel
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-from universe import G
+from ysaac.universe import G
 
 
 Scalar = float
