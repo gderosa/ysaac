@@ -7,6 +7,8 @@ from pydantic.dataclasses import dataclass
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
+G = 1.0
+
 
 Scalar = float
 Time = Scalar
@@ -14,9 +16,6 @@ NonNegativeScalar = NonNegativeFloat
 Mass = NonNegativeScalar
 Distance = NonNegativeScalar
 GravitationalConstant = NonNegativeScalar
-
-G = 1.0
-
 
 @dataclass
 class Vector:
