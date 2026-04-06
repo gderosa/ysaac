@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-from ysaac.geometry import Distance, Position, distance
+from ysaac.geometry import Position, Distance, distance
 from ysaac.kinematics import Time, Velocity
 from ysaac.dynamics import Mass, GravitationalPointMass, InertialPointMass
 
