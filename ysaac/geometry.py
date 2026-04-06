@@ -5,8 +5,6 @@ from pydantic import BaseModel
 from .basic_types import Scalar, NonNegativeScalar
 
 
-Distance = NonNegativeScalar
-
 class Vector(BaseModel):
     x: float
     y: float
@@ -38,5 +36,7 @@ class Vector(BaseModel):
 
 Position = Vector
 
-def distance(a: Position, b: Position) -> Distance:
-    return (a - b).norm()
+class Distance(NonNegativeScalar):
+    @classmethod
+    def between(cls, a: Position, b: Position) -> "Distance":
+        return Distance((a - b).norm())
