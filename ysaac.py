@@ -1,13 +1,11 @@
 from math import sqrt
-from dataclasses import dataclass
 
-from pydantic import NonNegativeFloat
-from pydantic.dataclasses import dataclass
+from pydantic import NonNegativeFloat, BaseModel
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-G = 1.0
+from universe import G
 
 
 Scalar = float
@@ -17,10 +15,16 @@ Mass = NonNegativeScalar
 Distance = NonNegativeScalar
 GravitationalConstant = NonNegativeScalar
 
-@dataclass
-class Vector:
+class Vector(BaseModel):
     x: float
     y: float
+
+    # Allow positional args
+    def __init__(self, *args, **kwargs):
+        if len(args) == 2:
+            x, y = args
+            kwargs.update(x=x, y=y)
+        super().__init__(**kwargs)
 
     def __add__(self, other):
         return Vector(self.x + other.x, self.y + other.y)
@@ -47,13 +51,11 @@ Acceleration = Vector
 def distance(a: Position, b: Position) -> Distance:
     return (a - b).norm()
 
-@dataclass
-class GravitationalPointMass:
+class GravitationalPointMass(BaseModel):
     mass: Mass
     position: Position
 
-@dataclass
-class InertialPointMass:
+class InertialPointMass(BaseModel):
     position: Position
     velocity: Velocity
 
@@ -69,11 +71,11 @@ def main() -> None:
     M:          Mass        = 1.0
     DELTA_T:    Time        = 0.0001
 
-    V0      = Velocity(                                     0.51,   0.36                )
-    EARTH   = GravitationalPointMass(M,     Position(       0.0,    0.0)                )
-    MOON    = GravitationalPointMass(M/4.0, Position(       11*R,   0.0)                )
+    V0          = Velocity(0.51, 0.36)
+    EARTH       = GravitationalPointMass(mass=M,        position=Position(0.0,  0.0)                )
+    MOON        = GravitationalPointMass(mass=M/4.0,    position=Position(11*R, 0.0)                )
 
-    spaceship = InertialPointMass(          Position(       R*3,    0.0),   velocity=V0 )
+    spaceship   = InertialPointMass(                    position=Position(R*3,  0.0),   velocity=V0 )
     t = 0.0
     trajectory = []
 
