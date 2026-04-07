@@ -6,20 +6,26 @@ from ysaac.dynamics import GravitationalPointMass, InertialPointMass
 
 
 def main() -> None:
+    # Physics and geometry settings
     R               = 1.0
     R_MOON          = 0.5
     M               = 1.0
+    M_MOON          = M / 4.0
+    V0              = Vector(0.51, 0.36)
+    EARTH           = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
+    MOON            = GravitationalPointMass(mass=M_MOON,   position=Vector(11*R, 0.0)                )
+
+    # Computation and output settings
     DELTA_T         = 0.0001
     ITERATIONS      = 12_000_000
     OUTPUT_EVERY    = 1900
-    V0              = Vector(0.51, 0.36)
-    EARTH           = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
-    MOON            = GravitationalPointMass(mass=M/4.0,    position=Vector(11*R, 0.0)                )
 
+    # Initialisation
     spaceship = InertialPointMass(position=Vector(R*3,  0.0), velocity=V0)
     t = 0.0
     trajectory = []
 
+    # Graph setup
     plt.ion()
     fig, ax = plt.subplots()
     earth_circle =  Circle((EARTH.position.x,    EARTH.position.y), R,        color="blue", alpha=0.5, label="Earth")
