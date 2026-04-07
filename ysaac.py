@@ -6,16 +6,17 @@ from ysaac.dynamics import GravitationalPointMass, InertialPointMass
 
 
 def main() -> None:
-    R           = 1.0
-    R_MOON      = 0.5
-    M           = 1.0
-    DELTA_T     = 0.0001
+    R               = 1.0
+    R_MOON          = 0.5
+    M               = 1.0
+    DELTA_T         = 0.0001
+    ITERATIONS      = 12_000_000
+    OUTPUT_EVERY    = 1900
+    V0              = Vector(0.51, 0.36)
+    EARTH           = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
+    MOON            = GravitationalPointMass(mass=M/4.0,    position=Vector(11*R, 0.0)                )
 
-    V0          = Vector(0.51, 0.36)
-    EARTH       = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
-    MOON        = GravitationalPointMass(mass=M/4.0,    position=Vector(11*R, 0.0)                )
-
-    spaceship   = InertialPointMass(                    position=Vector(R*3,  0.0),   velocity=V0 )
+    spaceship = InertialPointMass(position=Vector(R*3,  0.0), velocity=V0)
     t = 0.0
     trajectory = []
 
@@ -36,13 +37,13 @@ def main() -> None:
     fig.canvas.draw()
     plt.pause(0.001)
 
-    for n in range(12_000_000):
+    for n in range(ITERATIONS):
         t += DELTA_T
         spaceship.position += spaceship.velocity * DELTA_T
         acceleration = spaceship.gravitational_acceleration_from(EARTH) + spaceship.gravitational_acceleration_from(MOON)
         spaceship.velocity += acceleration * DELTA_T
 
-        if not n % 1900:
+        if not n % OUTPUT_EVERY:
             print(f"{spaceship.position.x}\t{spaceship.position.y}")
             trajectory.append((spaceship.position.x, spaceship.position.y))
             spaceship_plot.set_offsets(trajectory)
