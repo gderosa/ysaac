@@ -1,8 +1,8 @@
-import matplotlib.pyplot as plt
-from matplotlib.patches import Circle
+
 
 from ysaac.geometry import Vector
 from ysaac.dynamics import GravitationalPointMass, InertialPointMass
+from ysaac.plotting import Plotting
 
 
 def main() -> None:
@@ -25,23 +25,9 @@ def main() -> None:
     t = 0.0
     trajectory = []
 
-    # Graph setup
-    plt.ion()
-    fig, ax = plt.subplots()
-    earth_circle =  Circle((EARTH.position.x,    EARTH.position.y), R,        color="blue", alpha=0.5, label="Earth")
-    moon_circle =   Circle((MOON.position.x,     MOON.position.y ), R_MOON,   color="grey", alpha=0.5, label="Moon")
-    ax.add_patch(earth_circle)
-    ax.add_patch(moon_circle)
-    spaceship_plot = ax.scatter([], [], c="red", s=6.6, label="Spaceship path")
-    ax.set_aspect("equal", "box")
-    ax.set_xlim(-4.0, 14.0)
-    ax.set_ylim(-5.0, 5.0)
-    ax.set_title("Spaceship trajectory")
-    ax.set_xlabel("x")
-    ax.set_ylabel("y")
-    ax.legend(loc="upper right")
-    fig.canvas.draw()
-    plt.pause(0.001)
+    # Plot setup
+    plotting = Plotting(EARTH, R, MOON, R_MOON)
+    plotting.start()
 
     for n in range(ITERATIONS):
         t += DELTA_T
@@ -52,18 +38,7 @@ def main() -> None:
         if not n % OUTPUT_EVERY:
             print(f"{spaceship.position.x}\t{spaceship.position.y}")
             trajectory.append((spaceship.position.x, spaceship.position.y))
-            spaceship_plot.set_offsets(trajectory)
-
-            x0, y0 = spaceship.position.x, spaceship.position.y
-            xlim = ax.get_xlim()
-            ylim = ax.get_ylim()
-            if x0 < xlim[0] + 0.5 or x0 > xlim[1] - 0.5:
-                ax.set_xlim(min(xlim[0], x0 - 1.0), max(xlim[1], x0 + 1.0))
-            if y0 < ylim[0] + 0.5 or y0 > ylim[1] - 0.5:
-                ax.set_ylim(min(ylim[0], y0 - 1.0), max(ylim[1], y0 + 1.0))
-
-            fig.canvas.draw_idle()
-            plt.pause(0.001)
+            plotting.update(trajectory)
 
         if spaceship.distance_from(EARTH) < R:
             print(spaceship.position)
@@ -74,8 +49,7 @@ def main() -> None:
             print("Crashed into MOON")
             break
 
-    plt.ioff()
-    plt.show()
+    Plotting.finalize()
 
 
 if __name__ == "__main__":
