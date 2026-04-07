@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-from ysaac.geometry     import Position, Distance, Vector
+from ysaac.geometry     import Distance, Vector
 from ysaac.dynamics     import GravitationalPointMass, InertialPointMass
 
 
@@ -12,10 +12,10 @@ def main() -> None:
     DELTA_T     = 0.0001
 
     V0          = Vector(0.51, 0.36)
-    EARTH       = GravitationalPointMass(mass=M,        position=Position(0.0,  0.0)                )
-    MOON        = GravitationalPointMass(mass=M/4.0,    position=Position(11*R, 0.0)                )
+    EARTH       = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
+    MOON        = GravitationalPointMass(mass=M/4.0,    position=Vector(11*R, 0.0)                )
 
-    spaceship   = InertialPointMass(                    position=Position(R*3,  0.0),   velocity=V0 )
+    spaceship   = InertialPointMass(                    position=Vector(R*3,  0.0),   velocity=V0 )
     t = 0.0
     trajectory = []
 

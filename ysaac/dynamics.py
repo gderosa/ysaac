@@ -1,17 +1,17 @@
 from dataclasses import dataclass
 
-from .geometry import Position, Distance, Displacement, Vector
+from .geometry import Distance, Displacement, Vector
 
 G = 1.0
 
 @dataclass
 class GravitationalPointMass:
     mass: float
-    position: Position
+    position: Vector
 
 @dataclass
 class InertialPointMass:
-    position: Position
+    position: Vector
     velocity: Vector
 
     def gravitational_acceleration_from(self, other: GravitationalPointMass) -> Vector:

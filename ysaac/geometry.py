@@ -26,10 +26,8 @@ class Vector:
     def unit_v(self):
         return self / self.norm()
 
-Position = Vector
-
 class HasPosition(Protocol):
-    position: Position
+    position: Vector
 
 class Displacement(float):
     def __new__(cls, value):
