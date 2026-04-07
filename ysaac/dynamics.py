@@ -13,6 +13,6 @@ class InertialPointMass(HasPosition):
     velocity: Vector
 
     def gravitational_acceleration_from(self, other: GravitationalPointMass) -> Vector:
-        displacement = self.displacement_from(other)
-        distance = self.distance_from(other)
-        return ( displacement / distance**3 ) * G * (-1)
+        displacement:   Vector  = self.displacement_from(other)
+        distance:       float   = self.distance_from(other)
+        return ( displacement / distance**3 ) * G * other.mass * (-1)

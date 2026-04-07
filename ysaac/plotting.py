@@ -13,7 +13,7 @@ class Plotting:
         self.ax.add_patch(moon_circle)
         self.spaceship_plot = self.ax.scatter([], [], c="red", s=6.6, label="Spaceship path")
         self.ax.set_aspect("equal", "box")
-        self.ax.set_xlim(-4.0, 14.0)
+        self.ax.set_xlim(-4.0, 24.0)
         self.ax.set_ylim(-5.0, 5.0)
         self.ax.set_title("Spaceship trajectory")
         self.ax.set_xlabel("x")

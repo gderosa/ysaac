@@ -8,16 +8,16 @@ def main() -> None:
     R               = 1.0
     R_MOON          = 0.5
     M               = 1.0
-    M_MOON          = M / 4.0
-    V0              = Vector(0.51, 0.36)
-    POS0            = Vector(R*3,  0.0)
+    M_MOON          = M * 0.23
+    V0              = Vector(0.73, 0.09)
+    POS0            = Vector(R*3.1, 0.0)
     EARTH           = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
-    MOON            = GravitationalPointMass(mass=M_MOON,   position=Vector(11*R, 0.0)                )
+    MOON            = GravitationalPointMass(mass=M_MOON,   position=Vector(19*R, 0.0)                )
 
     # Computation and output settings
     DELTA_T         = 0.0001
     ITERATIONS      = 12_000_000
-    OUTPUT_EVERY    = 1900
+    OUTPUT_EVERY    = 3000
 
     # Initialisation
     spaceship = InertialPointMass(position=POS0, velocity=V0)
