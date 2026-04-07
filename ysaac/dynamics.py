@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from .geometry import Vector, HasPosition
 
-G = 1.0
+G = 6.6743e-11
 
 @dataclass
 class GravitationalPointMass(HasPosition):
