@@ -1,10 +1,9 @@
-from dataclasses import dataclass
 from math import sqrt
 
-@dataclass
 class Vector:
-    x: float
-    y: float
+    def __init__(self, x: float, y: float):
+        self.x = x
+        self.y = y
 
     def __add__(self, other):
         return Vector(self.x + other.x, self.y + other.y)
@@ -24,9 +23,9 @@ class Vector:
     def unit_v(self):
         return self / self.norm()
 
-@dataclass
 class HasPosition:
-    position: Vector
+    def __init__(self, position: Vector):
+        self.position = position
 
     def displacement_from(self, other: 'HasPosition') -> Vector:
         return self.position - other.position
