@@ -1,5 +1,3 @@
-
-
 from ysaac.geometry import Vector
 from ysaac.dynamics import GravitationalPointMass, InertialPointMass
 from ysaac.plotting import Plotting
@@ -12,6 +10,7 @@ def main() -> None:
     M               = 1.0
     M_MOON          = M / 4.0
     V0              = Vector(0.51, 0.36)
+    POS0            = Vector(R*3,  0.0)
     EARTH           = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
     MOON            = GravitationalPointMass(mass=M_MOON,   position=Vector(11*R, 0.0)                )
 
@@ -21,7 +20,7 @@ def main() -> None:
     OUTPUT_EVERY    = 1900
 
     # Initialisation
-    spaceship = InertialPointMass(position=Vector(R*3,  0.0), velocity=V0)
+    spaceship = InertialPointMass(position=POS0, velocity=V0)
     t = 0.0
     trajectory = []
 
@@ -54,8 +53,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-
-
-
-
