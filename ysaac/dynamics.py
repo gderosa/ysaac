@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 
-from .geometry import Position, Distance, Displacement
-from .kinematics import Velocity, Acceleration
+from .geometry import Position, Distance, Displacement, Vector
 
 G = 1.0
 
@@ -13,9 +12,9 @@ class GravitationalPointMass:
 @dataclass
 class InertialPointMass:
     position: Position
-    velocity: Velocity
+    velocity: Vector
 
-    def gravitational_acceleration_from(self, other: GravitationalPointMass) -> Acceleration:
+    def gravitational_acceleration_from(self, other: GravitationalPointMass) -> Vector:
         _displacement   = Displacement  .between(self, other)
         _distance       = Distance      .between(self, other)
         return ( _displacement / _distance**3 ) * G * (-1)

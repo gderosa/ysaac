@@ -1,8 +1,7 @@
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-from ysaac.geometry     import Position, Distance
-from ysaac.kinematics   import Velocity
+from ysaac.geometry     import Position, Distance, Vector
 from ysaac.dynamics     import GravitationalPointMass, InertialPointMass
 
 
@@ -12,7 +11,7 @@ def main() -> None:
     M           = 1.0
     DELTA_T     = 0.0001
 
-    V0          = Velocity(0.51, 0.36)
+    V0          = Vector(0.51, 0.36)
     EARTH       = GravitationalPointMass(mass=M,        position=Position(0.0,  0.0)                )
     MOON        = GravitationalPointMass(mass=M/4.0,    position=Position(11*R, 0.0)                )
 
@@ -44,7 +43,7 @@ def main() -> None:
         spaceship.velocity += acceleration * DELTA_T
 
         if not n % 1900:
-            print(f"{spaceship.position.x}\t{spaceship.position.y}", flush=True)
+            print(f"{spaceship.position.x}\t{spaceship.position.y}")
             trajectory.append((spaceship.position.x, spaceship.position.y))
             spaceship_plot.set_offsets(trajectory)
 
