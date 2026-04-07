@@ -4,20 +4,22 @@ from ysaac.plotting import Plotting
 
 
 def main() -> None:
+    # SI units
+
     # Physics and geometry settings
-    R               = 1.0
-    R_MOON          = 0.5
-    M               = 1.0
-    M_MOON          = M * 0.23
-    V0              = Vector(0.73, 0.09)
-    POS0            = Vector(R*3.1, 0.0)
+    R               = 6.371e6
+    R_MOON          = 1.7374e6
+    M               = 5.972e24
+    M_MOON          = 7.34767309e22
+    V0              = Vector(8.19e3, -3.37e3)
+    POS0            = Vector(7e6, -7e6)
     EARTH           = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
-    MOON            = GravitationalPointMass(mass=M_MOON,   position=Vector(19*R, 0.0)                )
+    MOON            = GravitationalPointMass(mass=M_MOON,   position=Vector(3.844e8, 0.0)                )
 
     # Computation and output settings
-    DELTA_T         = 0.0001
+    DELTA_T         = 1
     ITERATIONS      = 12_000_000
-    OUTPUT_EVERY    = 3000
+    OUTPUT_EVERY    = 1000
 
     # Initialisation
     spaceship = InertialPointMass(position=POS0, velocity=V0)
@@ -35,16 +37,16 @@ def main() -> None:
         spaceship.velocity += acceleration * DELTA_T
 
         if not n % OUTPUT_EVERY:
-            print(f"{spaceship.position.x}\t{spaceship.position.y}")
+            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
             trajectory.append((spaceship.position.x, spaceship.position.y))
-            plotting.update(trajectory)
+            plotting.update(trajectory, t)
 
         if spaceship.distance_from(EARTH) < R:
-            print(spaceship.position)
+            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
             print("Returned to EARTH")
             break
         if  spaceship.distance_from(MOON) < R_MOON:
-            print(spaceship.position)
+            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
             print("Crashed into MOON")
             break
 
