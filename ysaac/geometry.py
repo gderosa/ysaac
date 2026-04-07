@@ -29,18 +29,8 @@ class Vector:
 class HasPosition(Protocol):
     position: Vector
 
-class Displacement(float):
-    def __new__(cls, value):
-        return super().__new__(cls, value)
+def displacement(a: HasPosition, b: HasPosition) -> Vector:
+    return a.position - b.position
 
-    @classmethod
-    def between(cls, a: HasPosition, b: HasPosition) -> Vector:
-        return a.position - b.position
-
-class Distance(float):
-    def __new__(cls, value):
-        return super().__new__(cls, value)
-
-    @classmethod
-    def between(cls, a: HasPosition, b: HasPosition) -> float:
-        return (a.position - b.position).norm()
+def distance(a: HasPosition, b: HasPosition) -> float:
+    return (a.position - b.position).norm()
