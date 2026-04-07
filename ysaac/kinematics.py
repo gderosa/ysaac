@@ -1,6 +1,5 @@
-from .basic_types import Scalar
 from .geometry import Vector
 
-Time = Scalar
+Time = float
 Velocity = Vector
 Acceleration = Vector

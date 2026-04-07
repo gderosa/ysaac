@@ -22,8 +22,8 @@ def main() -> None:
 
     plt.ion()
     fig, ax = plt.subplots()
-    earth_circle =  Circle((EARTH.position.x,    EARTH.position.y), float(R),        color="blue", alpha=0.5, label="Earth")
-    moon_circle =   Circle((MOON.position.x,     MOON.position.y ), float(R_MOON),   color="grey", alpha=0.5, label="Moon")
+    earth_circle =  Circle((EARTH.position.x,    EARTH.position.y), R,        color="blue", alpha=0.5, label="Earth")
+    moon_circle =   Circle((MOON.position.x,     MOON.position.y ), R_MOON,   color="grey", alpha=0.5, label="Moon")
     ax.add_patch(earth_circle)
     ax.add_patch(moon_circle)
     spaceship_plot = ax.scatter([], [], c="red", s=6.6, label="Spaceship path")

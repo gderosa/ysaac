@@ -1,21 +1,12 @@
-from math import sqrt
+from dataclasses import dataclass
 from typing import Protocol
-
-from pydantic import BaseModel
-
-from .basic_types import Scalar, NonNegativeScalar
+from math import sqrt
 
 
-class Vector(BaseModel):
+@dataclass
+class Vector:
     x: float
     y: float
-
-    # Allow positional args
-    def __init__(self, *args, **kwargs):
-        if len(args) == 2:
-            x, y = args
-            kwargs.update(x=x, y=y)
-        super().__init__(**kwargs)
 
     def __add__(self, other):
         return Vector(self.x + other.x, self.y + other.y)
@@ -23,13 +14,13 @@ class Vector(BaseModel):
     def __sub__(self, other):
         return Vector(self.x - other.x, self.y - other.y)
 
-    def __mul__(self, by: Scalar):
+    def __mul__(self, by: float):
         return Vector(self.x*by, self.y*by)
 
-    def __truediv__(self, by: Scalar):
+    def __truediv__(self, by: float):
         return Vector(self.x/by, self.y/by)
 
-    def norm(self) -> NonNegativeScalar:
+    def norm(self) -> float:
         return sqrt(self.x**2 + self.y**2)
 
     def unit_v(self):
@@ -40,7 +31,7 @@ Position = Vector
 class HasPosition(Protocol):
     position: Position
 
-class Displacement(NonNegativeScalar):
+class Displacement(float):
     def __new__(cls, value):
         return super().__new__(cls, value)
 
@@ -48,10 +39,10 @@ class Displacement(NonNegativeScalar):
     def between(cls, a: HasPosition, b: HasPosition) -> Vector:
         return a.position - b.position
 
-class Distance(NonNegativeScalar):
+class Distance(float):
     def __new__(cls, value):
         return super().__new__(cls, value)
 
     @classmethod
-    def between(cls, a: HasPosition, b: HasPosition) -> NonNegativeScalar:
+    def between(cls, a: HasPosition, b: HasPosition) -> float:
         return (a.position - b.position).norm()

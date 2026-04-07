@@ -1,18 +1,17 @@
-from pydantic import BaseModel
+from dataclasses import dataclass
 
-from .basic_types import NonNegativeScalar
 from .geometry import Position, Distance, Displacement
 from .kinematics import Velocity, Acceleration
 
 G = 1.0
 
-Mass = NonNegativeScalar
-
-class GravitationalPointMass(BaseModel):
-    mass: Mass
+@dataclass
+class GravitationalPointMass:
+    mass: float
     position: Position
 
-class InertialPointMass(BaseModel):
+@dataclass
+class InertialPointMass:
     position: Position
     velocity: Velocity
 
