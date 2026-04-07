@@ -1,22 +1,18 @@
-from pydantic import BaseModel
+from dataclasses import dataclass
 
-from .basic_types import NonNegativeScalar
-from .geometry import Position, Distance, Displacement
-from .kinematics import Velocity, Acceleration
+from .geometry import Vector, HasPosition
 
 G = 1.0
 
-Mass = NonNegativeScalar
+@dataclass
+class GravitationalPointMass(HasPosition):
+    mass: float
 
-class GravitationalPointMass(BaseModel):
-    mass: Mass
-    position: Position
+@dataclass
+class InertialPointMass(HasPosition):
+    velocity: Vector
 
-class InertialPointMass(BaseModel):
-    position: Position
-    velocity: Velocity
-
-    def gravitational_acceleration_from(self, other: GravitationalPointMass) -> Acceleration:
-        _displacement   = Displacement  .between(self, other)
-        _distance       = Distance      .between(self, other)
-        return ( _displacement / _distance**3 ) * G * (-1)
+    def gravitational_acceleration_from(self, other: GravitationalPointMass) -> Vector:
+        displacement:   Vector  = self.displacement_from(other)
+        distance:       float   = self.distance_from(other)
+        return ( displacement / distance**3 ) * G * other.mass * (-1)
