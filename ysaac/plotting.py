@@ -8,7 +8,7 @@ class Plotting:
         plt.ion()
         self.fig, self.ax = plt.subplots()
         earth_circle =  Circle((earth.position.x, earth.position.y), r_earth, color="blue", alpha=0.5, label="Earth")
-        self.moon_circle = Circle((moon.position.x, moon.position.y ), r_moon, color="grey", alpha=0.5, label="Moon")
+        self.moon_circle = Circle((moon.position.x, moon.position.y ), r_moon, color="black", alpha=0.5, label="Moon")
         self.ax.add_patch(earth_circle)
         self.ax.add_patch(self.moon_circle)
         self.moon = moon
@@ -18,7 +18,7 @@ class Plotting:
         self.ax.set_aspect("equal", "box")
         self.ax.set_xlim(-2*r_earth, moon.position.x + 2*r_moon)
         self.ax.set_ylim(-moon.position.x/8, moon.position.x/8)
-        self.ax.set_title("Spaceship trajectory")
+        self.ax.set_title("Spaceship and Moon trajectory")
         self.ax.set_xlabel("x")
         self.ax.set_ylabel("y")
         self.ax.legend(loc="upper right")
@@ -39,7 +39,7 @@ class Plotting:
         y_max = max(ylim[1], y0 + 1.0, self.moon.position.y + 2*self.r_moon)
         self.ax.set_xlim(x_min, x_max)
         self.ax.set_ylim(y_min, y_max)
-        self.ax.set_title(f"Spaceship trajectory after {int(t/86400)} days" )
+        self.ax.set_title(f"Spaceship and Moon after {int(t/86400)} days" )
         self.fig.canvas.draw_idle()
         plt.pause(0.001)
 

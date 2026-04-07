@@ -11,8 +11,8 @@ def main() -> None:
     R_MOON          = 1.7374e6
     M               = 5.972e24
     M_MOON          = 7.34767309e22
-    V0              = Vector(8.19e3, -3.37e3)
-    POS0            = Vector(7e6, -7e6)
+    V0              = Vector(9.4e3, 3.2e3)
+    POS0            = Vector(8e6, 0.0)
     EARTH           = PointMass(mass=M,        position=(0.0,  0.0)                                 )
     moon            = PointMass(mass=M_MOON,   position=(3.844e8, 0.0), velocity=(0.0,  1.02306e3)  )
 
@@ -30,6 +30,9 @@ def main() -> None:
     plotting = Plotting(EARTH, R, moon, R_MOON)
     plotting.start()
 
+    def naive_log():
+        print(f"Ship: {spaceship.position}\tMoon: {moon.position}    at t = {int(t)}")
+
     for n in range(ITERATIONS):
         t += DELTA_T
 
@@ -42,16 +45,16 @@ def main() -> None:
         moon.velocity += moon_acceleration * DELTA_T
 
         if not n % OUTPUT_EVERY:
-            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
+            naive_log()
             trajectory.append((spaceship.position.x, spaceship.position.y))
             plotting.update(trajectory, t)
 
         if spaceship.distance_from(EARTH) < R:
-            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
+            naive_log()
             print("Returned to EARTH")
-            # break
+            break
         if  spaceship.distance_from(moon) < R_MOON:
-            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
+            naive_log()
             print("Crashed into MOON")
             break
 
