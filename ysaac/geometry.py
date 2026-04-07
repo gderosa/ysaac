@@ -1,7 +1,5 @@
 from dataclasses import dataclass
-from typing import Protocol
 from math import sqrt
-
 
 @dataclass
 class Vector:
@@ -26,11 +24,12 @@ class Vector:
     def unit_v(self):
         return self / self.norm()
 
-class HasPosition(Protocol):
+@dataclass
+class HasPosition:
     position: Vector
 
-def displacement(a: HasPosition, b: HasPosition) -> Vector:
-    return a.position - b.position
+    def displacement_from(self, other: 'HasPosition') -> Vector:
+        return self.position - other.position
 
-def distance(a: HasPosition, b: HasPosition) -> float:
-    return (a.position - b.position).norm()
+    def distance_from(self, other: 'HasPosition') -> float:
+        return (self.position - other.position).norm()

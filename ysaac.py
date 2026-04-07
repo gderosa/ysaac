@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-from ysaac.geometry import Vector, distance
+from ysaac.geometry import Vector
 from ysaac.dynamics import GravitationalPointMass, InertialPointMass
 
 
@@ -58,11 +58,11 @@ def main() -> None:
             fig.canvas.draw_idle()
             plt.pause(0.001)
 
-        if distance(spaceship, EARTH) < R:
+        if spaceship.distance_from(EARTH) < R:
             print(spaceship.position)
             print("Returned to EARTH")
             break
-        if  distance(spaceship, MOON) < R_MOON:
+        if  spaceship.distance_from(MOON) < R_MOON:
             print(spaceship.position)
             print("Crashed into MOON")
             break
