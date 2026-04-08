@@ -1,5 +1,5 @@
 from ysaac.geometry import Vector
-from ysaac.dynamics import GravitationalPointMass, InertialPointMass
+from ysaac.dynamics import PointMass
 from ysaac.plotting import Plotting
 
 
@@ -11,42 +11,50 @@ def main() -> None:
     R_MOON          = 1.7374e6
     M               = 5.972e24
     M_MOON          = 7.34767309e22
-    V0              = Vector(8.19e3, -3.37e3)
-    POS0            = Vector(7e6, -7e6)
-    EARTH           = GravitationalPointMass(mass=M,        position=Vector(0.0,  0.0)                )
-    MOON            = GravitationalPointMass(mass=M_MOON,   position=Vector(3.844e8, 0.0)                )
+    V0              = Vector(2e2, 2e2)
+    POS0            = Vector(3.8e8, 0)
+    EARTH           = PointMass(mass=M,        position=(0.0,  0.0)                                 )
+    moon            = PointMass(mass=M_MOON,   position=(3.844e8, 0.0), velocity=(0.0,  1.02306e3)  )
 
     # Computation and output settings
     DELTA_T         = 1
     ITERATIONS      = 12_000_000
-    OUTPUT_EVERY    = 1000
+    OUTPUT_EVERY    = 600
 
     # Initialisation
-    spaceship = InertialPointMass(position=POS0, velocity=V0)
+    spaceship = PointMass(position=(POS0.x, POS0.y), velocity=(V0.x, V0.y))
     t = 0.0
     trajectory = []
 
     # Plot setup
-    plotting = Plotting(EARTH, R, MOON, R_MOON)
+    plotting = Plotting(EARTH, R, moon, R_MOON)
     plotting.start()
+
+    def naive_log():
+        print(f"Ship: {spaceship.position}\tMoon: {moon.position}    at t = {int(t)}")
 
     for n in range(ITERATIONS):
         t += DELTA_T
+
         spaceship.position += spaceship.velocity * DELTA_T
-        acceleration = spaceship.gravitational_acceleration_from(EARTH) + spaceship.gravitational_acceleration_from(MOON)
+        acceleration = spaceship.gravitational_acceleration_from(EARTH) + spaceship.gravitational_acceleration_from(moon)
         spaceship.velocity += acceleration * DELTA_T
 
+        moon.position += moon.velocity * DELTA_T
+        moon_acceleration = moon.gravitational_acceleration_from(EARTH)
+        moon.velocity += moon_acceleration * DELTA_T
+
         if not n % OUTPUT_EVERY:
-            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
+            naive_log()
             trajectory.append((spaceship.position.x, spaceship.position.y))
             plotting.update(trajectory, t)
 
         if spaceship.distance_from(EARTH) < R:
-            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
+            naive_log()
             print("Returned to EARTH")
             break
-        if  spaceship.distance_from(MOON) < R_MOON:
-            print(f"{spaceship.position.x}\t{spaceship.position.y}\tat t =\t{t}")
+        if  spaceship.distance_from(moon) < R_MOON:
+            naive_log()
             print("Crashed into MOON")
             break
 
