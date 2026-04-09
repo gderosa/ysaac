@@ -26,7 +26,7 @@ def main() -> None:
     trajectory = []
 
     # Plot setup
-    plotting = Plotting(EARTH, R, moon, R_MOON)
+    plotting = Plotting(EARTH, R, moon, R_MOON, spaceship)
     plotting.start()
 
     def naive_log():
