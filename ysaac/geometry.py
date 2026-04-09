@@ -27,8 +27,8 @@ class Vector:
         return self / self.norm()
 
 class HasPosition:
-    def __init__(self, position: Vector):
-        self.position = position
+    def __init__(self, position: tuple[float, float]):
+        self.position = Vector(*position)
 
     def displacement_from(self, other: 'HasPosition') -> Vector:
         return self.position - other.position

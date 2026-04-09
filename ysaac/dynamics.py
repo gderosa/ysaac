@@ -1,13 +1,10 @@
-from typing import Tuple
-
 from .geometry import Vector, HasPosition
 
 G = 6.6743e-11
 
 class PointMass(HasPosition):
-    def __init__(self, position: Tuple[float, float], mass: float = 0.0, velocity: Tuple[float, float] = (0.0, 0.0)):
-        position_vec = Vector(*position)
-        super().__init__(position_vec)
+    def __init__(self, position: tuple[float, float], mass: float = 0.0, velocity: tuple[float, float] = (0.0, 0.0)):
+        super().__init__(position)
         self.mass = mass
         self.velocity = Vector(*velocity)
 

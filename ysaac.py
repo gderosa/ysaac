@@ -30,7 +30,7 @@ def main() -> None:
     plotting.start()
 
     def naive_log():
-        print(f"Ship: {spaceship.position}\tMoon: {moon.position}    at t = {int(t)}")
+        print(f"Ship:{spaceship.position} Moon:{moon.position} at t = {int(t)}")
 
     for n in range(ITERATIONS):
         t += DELTA_T
