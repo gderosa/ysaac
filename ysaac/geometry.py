@@ -6,7 +6,7 @@ class Vector:
         self.y = y
 
     def __str__(self) -> str:
-        return f"({self.x:>12.2e}, {self.y:>12.2e})"
+        return f"({self.x:>+8.2e},{self.y:>+8.2e})"
 
     def __add__(self, other):
         return Vector(self.x + other.x, self.y + other.y)
@@ -27,8 +27,8 @@ class Vector:
         return self / self.norm()
 
 class HasPosition:
-    def __init__(self, position: Vector):
-        self.position = position
+    def __init__(self, position: tuple[float, float]):
+        self.position = Vector(*position)
 
     def displacement_from(self, other: 'HasPosition') -> Vector:
         return self.position - other.position
