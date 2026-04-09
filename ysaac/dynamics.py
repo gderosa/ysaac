@@ -8,6 +8,9 @@ class PointMass(HasPosition):
         self.mass = mass
         self.velocity = Vector(*velocity)
 
+    def __str__(self):
+        return f"pos={self.position},v={self.velocity}"
+
     def gravitational_acceleration_from(self, other: 'PointMass') -> Vector:
         displacement:   Vector  = self.displacement_from(other)
         distance:       float   = self.distance_from(other)

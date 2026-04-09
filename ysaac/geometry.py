@@ -6,7 +6,7 @@ class Vector:
         self.y = y
 
     def __str__(self) -> str:
-        return f"({self.x:>12.2e}, {self.y:>12.2e})"
+        return f"({self.x:>+8.2e},{self.y:>+8.2e})"
 
     def __add__(self, other):
         return Vector(self.x + other.x, self.y + other.y)

@@ -10,13 +10,13 @@ def main() -> None:
     R_MOON          = 1.7374e6
     M               = 5.972e24
     M_MOON          = 7.34767309e22
-    V0              = (8.82e3, 0)
+    V0              = (8.82e3, 0.0)
     POS0            = (0, -1e7)
     EARTH           = PointMass(mass=M,        position=(0.0,       0.0)                              )
     moon            = PointMass(mass=M_MOON,   position=(3.844e8,   0.0), velocity=(0.0,  1.02306e3)  )
 
     # Computation and output settings
-    DELTA_T         = 1
+    DELTA_T         = 1.0
     ITERATIONS      = 12_000_000
     OUTPUT_EVERY    = 3600
 
@@ -30,7 +30,7 @@ def main() -> None:
     plotting.start()
 
     def naive_log():
-        print(f"Ship:{spaceship.position} Moon:{moon.position} at t = {int(t)}")
+        print(f"Ship:{spaceship} Moon:{moon} t={t}")
 
     for n in range(ITERATIONS):
         t += DELTA_T
