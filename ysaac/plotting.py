@@ -8,13 +8,13 @@ class Plotting:
         plt.ion()
         self.fig, self.ax = plt.subplots()
         earth_circle =  Circle((earth.position.x, earth.position.y), r_earth, color="blue", alpha=0.5, label="Earth")
-        self.moon_circle = Circle((moon.position.x, moon.position.y ), r_moon, color="black", alpha=0.5, label="Moon")
+        self.moon_circle = Circle((moon.position.x, moon.position.y ), r_moon, color="black", alpha=0.8, label="Moon")
         self.ax.add_patch(earth_circle)
         self.ax.add_patch(self.moon_circle)
         self.moon = moon
         self.r_earth = r_earth
         self.r_moon = r_moon
-        self.spaceship_plot = self.ax.scatter([], [], c="red", s=1, label="Spaceship path")
+        self.spaceship_plot = self.ax.scatter([], [], c="red", s=0.25, label="Spaceship path")
         self.ax.set_aspect("equal", "box")
         self.ax.set_xlim(-2*r_earth, moon.position.x + 2*r_moon)
         self.ax.set_ylim(-moon.position.x/8, moon.position.x/8)
