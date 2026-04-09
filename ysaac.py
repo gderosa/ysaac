@@ -18,7 +18,7 @@ def main() -> None:
     # Computation and output settings
     DELTA_T         = 1.0
     ITERATIONS      = 12_000_000
-    OUTPUT_EVERY    = 3600
+    OUTPUT_EVERY    = 3000
 
     # Initialisation
     spaceship = PointMass(position=POS0, velocity=V0)
