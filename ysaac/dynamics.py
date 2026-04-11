@@ -1,18 +1,18 @@
-from .geometry import Vector, HasPosition
+from .geometry import Vector, HasPosition, distance
 
 G = 6.6743e-11
 
-class PointMass(HasPosition):
+class PointMass:
     def __init__(self, position: tuple[float, float], mass: float = 0.0, velocity: tuple[float, float] = (0.0, 0.0)):
         # validation
         if mass < 0:
             raise ValueError('mass must be positive')
 
-        super().__init__(position)
-
+        # immutable, internal value
         self._mass = mass
 
         # mutable
+        self.position = Vector(*position)
         self.velocity = Vector(*velocity)
 
     @property
@@ -23,8 +23,8 @@ class PointMass(HasPosition):
         return f"{self.position},v={self.velocity}"
 
     def gravitational_acceleration_from(self, other: 'PointMass') -> Vector:
-        displacement:   Vector  = self.displacement_from(other)
-        distance:       float   = self.distance_from(other)
+        displacement:   Vector  = self.position - other.position
+        distance:       float   = displacement.norm()
         return  -G * other.mass * displacement / distance**3
 
     def free_fall_step(self, time_interval: float, towards: list['PointMass']):

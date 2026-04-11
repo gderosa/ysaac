@@ -1,3 +1,4 @@
+from ysaac.geometry import distance
 from ysaac.dynamics import PointMass
 from ysaac.plotting import Plotting
 
@@ -47,10 +48,10 @@ def main() -> None:
         if not n % OUTPUT_EVERY:
             update()
 
-        if spaceship.distance_from(EARTH) < R:
+        if distance(spaceship, EARTH) < R:
             update("Returned to EARTH")
             break
-        if  spaceship.distance_from(moon) < R_MOON:
+        if  distance(spaceship, moon) < R_MOON:
             update("Crashed into MOON")
             break
 

@@ -2,6 +2,7 @@
 
 - defaults
 - validation
+- `super().__init__`? => prefer Protocol?
 - conversion from more primitive values
 - freezing of attributes (or whole objects)
 

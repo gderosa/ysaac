@@ -1,8 +1,9 @@
+from typing import Protocol
 from dataclasses import dataclass
 from math import sqrt
 
 
-@dataclass(slots=True)
+@dataclass(slots=True, frozen=True)
 class Vector:
     x: float
     y: float
@@ -35,14 +36,8 @@ class Vector:
         return self / self.norm()
 
 
-class HasPosition:
+class HasPosition(Protocol):
     position: Vector
 
-    def __init__(self, position: tuple[float, float]):
-        self.position = Vector(*position)
-
-    def displacement_from(self, other: 'HasPosition') -> Vector:
-        return self.position - other.position
-
-    def distance_from(self, other: 'HasPosition') -> float:
-        return (self.position - other.position).norm()
+def distance(a: HasPosition, b: HasPosition) -> float:
+        return (a.position - b.position).norm()
