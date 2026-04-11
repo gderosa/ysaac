@@ -41,14 +41,8 @@ def main() -> None:
 
     for n in range(ITERATIONS):
         t += DELTA_T
-
-        spaceship.position += spaceship.velocity * DELTA_T
-        acceleration = spaceship.gravitational_acceleration_from(EARTH) + spaceship.gravitational_acceleration_from(moon)
-        spaceship.velocity += acceleration * DELTA_T
-
-        moon.position += moon.velocity * DELTA_T
-        moon_acceleration = moon.gravitational_acceleration_from(EARTH)
-        moon.velocity += moon_acceleration * DELTA_T
+        spaceship   .free_fall_step(DELTA_T, towards=[EARTH, moon])
+        moon        .free_fall_step(DELTA_T, towards=[EARTH])
 
         if not n % OUTPUT_EVERY:
             update()

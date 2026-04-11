@@ -35,6 +35,8 @@ class Vector:
 
 
 class HasPosition:
+    position: Vector
+
     def __init__(self, position: tuple[float, float]):
         self.position = Vector(*position)
 
