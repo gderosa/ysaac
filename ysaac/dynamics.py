@@ -1,4 +1,6 @@
-from .geometry import Vector, HasPosition, distance
+from typing import Any
+
+from .geometry import Vector
 
 G = 6.6743e-11
 
@@ -8,16 +10,15 @@ class PointMass:
         if mass < 0:
             raise ValueError('mass must be positive')
 
-        # immutable, internal value
-        self._mass = mass
-
-        # mutable
+        self.mass = mass
         self.position = Vector(*position)
         self.velocity = Vector(*velocity)
 
-    @property
-    def mass(self):  # Immutable mass, non relativistic
-        return self._mass
+    def __setattr__(self, name: str, value: Any) -> None:
+        if hasattr(self, name) and name == 'mass':
+            raise ValueError('mass is immutable')
+        else:
+            super().__setattr__(name, value)
 
     def __str__(self):
         return f"{self.position},v={self.velocity}"
