@@ -25,4 +25,4 @@ class PointMass(HasPosition):
     def gravitational_acceleration_from(self, other: 'PointMass') -> Vector:
         displacement:   Vector  = self.displacement_from(other)
         distance:       float   = self.distance_from(other)
-        return ( displacement / distance**3 ) * G * other.mass * (-1)
+        return  -G * other.mass * displacement / distance**3
