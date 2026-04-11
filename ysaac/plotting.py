@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle
+from matplotlib.patches import Circle, RegularPolygon
 
 from .geometry  import HasPosition
 
@@ -9,14 +9,14 @@ class Plotting:
         self.fig, self.ax = plt.subplots()
         self.earth_circle =  Circle((earth.position.x, earth.position.y), r_earth, color="blue", alpha=0.5, label="Earth")
         self.moon_circle = Circle((moon.position.x, moon.position.y ), r_moon, color="black", alpha=0.5, label="Moon")
-        self.spaceship_circle = Circle((spaceship.position.x, spaceship.position.y ), r_moon*0.66, color="green", alpha=0.5, label="Spaceship")
+        self.spaceship_icon = RegularPolygon((spaceship.position.x, spaceship.position.y ), 3, radius=r_earth*0.3, color="green", alpha=0.9, label="Spaceship")
         self.ax.add_patch(self.earth_circle)
         self.ax.add_patch(self.moon_circle)
-        self.ax.add_patch(self.spaceship_circle)
+        self.ax.add_patch(self.spaceship_icon)
         self.moon = moon
         self.r_earth = r_earth
         self.r_moon = r_moon
-        self.spaceship_plot = self.ax.scatter([], [], c="red", s=0.25, label="Spaceship path")
+        self.spaceship_plot = self.ax.scatter([], [], c="red", s=0.05, alpha=0.5, label="Spaceship path")
         self.ax.set_aspect("equal", "box")
         self.ax.set_xlim(-2*r_earth, moon.position.x + 2*r_moon)
         self.ax.set_ylim(-moon.position.x/8, moon.position.x/8)
@@ -33,7 +33,7 @@ class Plotting:
         self.spaceship_plot.set_offsets(trajectory)
         self.moon_circle.set_center((self.moon.position.x, self.moon.position.y))
         x, y = trajectory[-1]
-        self.spaceship_circle.set_center((x, y))
+        self.spaceship_icon.xy = (x, y)
         xlim = self.ax.get_xlim()
         ylim = self.ax.get_ylim()
         x_min = min(xlim[0], x - 1.0, self.moon.position.x - 2*self.r_moon)
