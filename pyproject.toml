@@ -6,10 +6,3 @@ dependencies = [
     "attrs==25.4.0",
     "matplotlib==3.10.8"
 ]
-
-# [tool.setuptools.packages.find]
-# where = ["."]
-# include = ["ysaac*"]
-
-# [project.scripts]
-# ysaac = "ysaac.main:main"
