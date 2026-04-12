@@ -1,10 +1,9 @@
-from dataclasses import dataclass
 from math import sqrt
 
 from attrs import define, field
 
 
-@dataclass(slots=True, frozen=True)
+@define(slots=True, frozen=True)
 class Vector:
     x: float
     y: float
@@ -44,7 +43,6 @@ class Vector:
             return val
         else:
             return NotImplemented
-
 
 @define
 class HasPosition:
