@@ -1,7 +1,8 @@
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/).
+It will take care of downloading the required version of Python,
+setup a virtual environment (in `.venv`) and dependencies
+before running.
 
 ```bash
-uv sync
-source .venv/bin/activate
-python -m ysaac
+uv run ysaac.py
 ```
