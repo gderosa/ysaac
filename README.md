@@ -1,1 +1,5 @@
-Requires Python 3.11+ .
+```bash
+# Assume you have your venv
+pip install .
+python ysaac.py
+```

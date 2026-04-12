@@ -1,11 +1,8 @@
 from typing import Self
 
 class Summable:
-    @classmethod
-    def zero(cls) -> Self: ...
-
-    def __add__(self, other: Self): ...
+    def __add__(self, other: Self) -> Self: ...
 
     @classmethod
-    def sum(cls, _list: list[Self]):
-        return sum(_list, start=cls.zero())
+    def sum(cls, _list: list[Self]) -> Self:
+        return sum(_list[1:], start=_list[0])
