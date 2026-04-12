@@ -55,3 +55,7 @@ def main() -> None:
             break
 
     Plotting.finalize()
+
+
+if __name__ == '__main__':
+    main()
