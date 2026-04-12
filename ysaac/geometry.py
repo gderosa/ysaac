@@ -1,6 +1,7 @@
-from typing import Protocol
 from dataclasses import dataclass
 from math import sqrt
+
+from attrs import define, field
 
 
 @dataclass(slots=True, frozen=True)
@@ -35,9 +36,22 @@ class Vector:
     def unit_v(self) -> 'Vector':
         return self / self.norm()
 
+    @staticmethod
+    def from_value(val: 'tuple[float, float] | Vector') -> 'Vector':
+        if isinstance(val, tuple):
+            return Vector(*val)
+        elif isinstance(val, Vector):
+            return val
+        else:
+            return NotImplemented
 
-class HasPosition(Protocol):
-    position: Vector
 
-def distance(a: HasPosition, b: HasPosition) -> float:
-        return (a.position - b.position).norm()
+@define
+class HasPosition:
+    position: Vector = field(
+        default=Vector(0.0 ,0.0),
+        converter=Vector.from_value
+    )
+
+    def distance_from(self, other: 'HasPosition') -> float:
+        return (self.position - other.position).norm()

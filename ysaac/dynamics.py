@@ -1,24 +1,20 @@
-from typing import Any
+from attrs import define, field, setters
 
-from .geometry import Vector
+from .geometry import Vector, HasPosition
 
 G = 6.6743e-11
 
-class PointMass:
-    def __init__(self, position: tuple[float, float], mass: float = 0.0, velocity: tuple[float, float] = (0.0, 0.0)):
-        # validation
-        if mass < 0:
-            raise ValueError('mass must be positive')
 
-        self.mass = mass
-        self.position = Vector(*position)
-        self.velocity = Vector(*velocity)
-
-    def __setattr__(self, name: str, value: Any) -> None:
-        if hasattr(self, name) and name == 'mass':
-            raise ValueError('mass is immutable')
-        else:
-            super().__setattr__(name, value)
+@define
+class PointMass(HasPosition):
+    mass: float = field(
+        default=0.0,
+        on_setattr=setters.frozen
+    )
+    velocity: Vector = field(
+        default=Vector(0.0 ,0.0),
+        converter=Vector.from_value
+    )
 
     def __str__(self):
         return f"{self.position},v={self.velocity}"
