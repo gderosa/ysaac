@@ -1,5 +1,7 @@
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
 ```bash
-# Assume you have your venv
-pip install .
+uv sync
+source .venv/bin/activate
 python -m ysaac
 ```
