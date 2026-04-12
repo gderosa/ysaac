@@ -44,6 +44,7 @@ class Vector:
         else:
             return NotImplemented
 
+
 @define
 class HasPosition:
     position: Vector = field(
