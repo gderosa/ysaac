@@ -4,7 +4,6 @@ from .geometry import Vector, HasPosition
 
 G = 6.6743e-11
 
-
 @define
 class PointMass(HasPosition):
     mass: float = field(
