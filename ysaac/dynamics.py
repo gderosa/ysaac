@@ -1,4 +1,4 @@
-from attrs import define, field, setters
+from attrs import define, field, setters, validators
 
 from .geometry import Vector, HasPosition
 
@@ -9,7 +9,8 @@ G = 6.6743e-11
 class PointMass(HasPosition):
     mass: float = field(
         default=0.0,
-        on_setattr=setters.frozen
+        on_setattr=setters.frozen,
+        validator=validators.ge(0)
     )
     velocity: Vector = field(
         default=Vector(0.0 ,0.0),
