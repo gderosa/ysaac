@@ -27,7 +27,7 @@ class Plotting:
 
     def start(self) -> None:
         self.fig.canvas.draw()
-        plt.pause(1.5)  # give also some time to move the window manually in demos etc.
+        plt.pause(1.25)  # give some time to move the window manually in demos etc.
 
     def update(self, trajectory, t) -> None:
         self.spaceship_plot.set_offsets(trajectory)

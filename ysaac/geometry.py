@@ -2,20 +2,27 @@ from math import sqrt
 
 from attrs import define, field
 
+from .algebra import Summable
 
 @define(slots=True, frozen=True)
-class Vector:
+class Vector(Summable):
     x: float
     y: float
 
-    def __str__(self) -> str:
-        return f"({self.x:>+8.2e},{self.y:>+8.2e})"
+    # Operations
+
+    @classmethod
+    def zero(cls) -> 'Vector':
+        return Vector(0.0, 0.0)
 
     def __add__(self, other: 'Vector') -> 'Vector':
         return Vector(self.x + other.x, self.y + other.y)
 
     def __radd__(self, other: 'Vector') -> 'Vector':
         return self.__add__(other)
+
+    def __neg__(self) -> 'Vector':
+        return Vector(-self.x, -self.y)
 
     def __sub__(self, other: 'Vector') -> 'Vector':
         return Vector(self.x - other.x, self.y - other.y)
@@ -34,6 +41,11 @@ class Vector:
 
     def unit_v(self) -> 'Vector':
         return self / self.norm()
+
+    # Converters
+
+    def __str__(self) -> str:
+        return f"({self.x:>+8.2e},{self.y:>+8.2e})"
 
     @staticmethod
     def from_value(val: 'tuple[float, float] | Vector') -> 'Vector':

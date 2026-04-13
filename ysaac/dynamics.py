@@ -26,7 +26,7 @@ class PointMass(HasPosition):
 
     def free_fall_step(self, time_interval: float, towards: list['PointMass']):
         self.position += self.velocity * time_interval
-        acceleration = Vector(0.0, 0.0)
-        for other in towards:
-            acceleration += self.gravitational_acceleration_from(other)
+        acceleration = Vector.sum(
+            [self.gravitational_acceleration_from(other) for other in towards]
+        )
         self.velocity += acceleration * time_interval
