@@ -16,3 +16,9 @@ Or, more directly:
 ```bash
 uv run ysaac.py
 ```
+
+## Configuration
+
+On first run, if `ysaac.cfg.toml` is not present, it will be copied from `ysaac.cfg.defaults.toml`.
+Feel free to experiment with the parameters in `ysaac.cfg.toml`.
+
