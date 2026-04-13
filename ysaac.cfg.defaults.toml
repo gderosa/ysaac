@@ -1,0 +1,8 @@
+[spaceship]
+V0              = [8.82e3, 0.0]
+POS0            = [0, -1e7]
+
+[general]
+DELTA_T         = 1.0
+ITERATIONS      = 12_000_000
+OUTPUT_EVERY    = 900

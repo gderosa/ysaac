@@ -1,3 +1,4 @@
+from typing import Sequence
 from math import sqrt
 
 from attrs import define, field
@@ -48,13 +49,13 @@ class Vector(Summable):
         return f"({self.x:>+8.2e},{self.y:>+8.2e})"
 
     @staticmethod
-    def from_value(val: 'tuple[float, float] | Vector') -> 'Vector':
-        if isinstance(val, tuple):
+    def from_value(val: 'Sequence[float] | Vector') -> 'Vector':
+        if isinstance(val, Sequence):
             return Vector(*val)
         elif isinstance(val, Vector):
             return val
         else:
-            return NotImplemented
+            raise NotImplementedError(f"cannot convert {val} to Vector")
 
 
 @define
