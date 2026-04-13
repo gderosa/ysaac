@@ -1,8 +1,20 @@
+import os
+import shutil
+import tomllib
+
 from ysaac.dynamics import PointMass
 from ysaac.plotting import Plotting
 
+CONF_BASENAME = 'ysaac.cfg'
 
 def main() -> None:
+    # Config file
+    conf = {}
+    if not os.path.exists(f"{CONF_BASENAME}.toml"):
+        shutil.copyfile(f"{CONF_BASENAME}.defaults.toml", f"{CONF_BASENAME}.toml")
+    with open(f"{CONF_BASENAME}.toml", "rb") as f:
+        conf = tomllib.load(f)
+
     # SI units
 
     # Physics and geometry settings
@@ -10,15 +22,15 @@ def main() -> None:
     R_MOON          = 1.7374e6
     M               = 5.972e24
     M_MOON          = 7.34767309e22
-    V0              = (8.82e3, 0.0)
-    POS0            = (0, -1e7)
+    V0              = conf['spaceship']['V0']
+    POS0            = conf['spaceship']['POS0']
     EARTH           = PointMass(mass=M,        position=(0.0,       0.0)                              )
     moon            = PointMass(mass=M_MOON,   position=(3.844e8,   0.0), velocity=(0.0,  1.02306e3)  )
 
     # Computation and output settings
-    DELTA_T         = 1.0
-    ITERATIONS      = 12_000_000
-    OUTPUT_EVERY    = 900
+    DELTA_T         = conf['general']['DELTA_T']
+    ITERATIONS      = conf['general']['ITERATIONS']
+    OUTPUT_EVERY    = conf['general']['OUTPUT_EVERY']
 
     # Initialisation
     spaceship = PointMass(position=POS0, velocity=V0)
