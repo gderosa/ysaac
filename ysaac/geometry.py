@@ -42,7 +42,7 @@ class Vector(Summable):
     def unit_v(self) -> 'Vector':
         return self / self.norm()
 
-    # Convertions
+    # Converters
 
     def __str__(self) -> str:
         return f"({self.x:>+8.2e},{self.y:>+8.2e})"
