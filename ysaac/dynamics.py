@@ -12,7 +12,7 @@ class PointMass(HasPosition):
         validator=validators.ge(0)
     )
     velocity: Vector = field(
-        default=Vector(0.0 ,0.0),
+        default=Vector(0.0, 0.0),
         converter=Vector.from_value
     )
 
